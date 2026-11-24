@@ -1,0 +1,26 @@
+@page "{id:guid}"
+@model SuccessModel
+@{ ViewData["Title"] = "Заявка принята"; }
+
+<section class="card">
+    <div class="ok" role="status">
+        <span class="ok-mark" aria-hidden="true">✓</span>
+        <div>
+            <h1>Заявка успешно отправлена</h1>
+            <p class="lead">Номер заявки @Model.Item.Number · @Model.Item.CreatedAt.ToString("dd.MM.yyyy HH:mm")</p>
+        </div>
+    </div>
+
+    <h2>Ваша анкета</h2>
+    <dl class="profile">
+        <dt>ФИО</dt>             <dd>@Model.Item.Data.FullName</dd>
+        <dt>Email</dt>           <dd>@Model.Item.Data.Email</dd>
+        <dt>Телефон</dt>         <dd>@Model.Item.Data.Phone</dd>
+        <dt>Дата рождения</dt>   <dd>@Model.Item.Data.BirthDate?.ToString("dd.MM.yyyy")</dd>
+        <dt>Город</dt>           <dd>@Model.Item.Data.City</dd>
+        <dt>Направление</dt>     <dd>@Model.Item.Data.Direction</dd>
+        <dt>О себе</dt>          <dd>@(string.IsNullOrWhiteSpace(Model.Item.Data.About) ? "—" : Model.Item.Data.About)</dd>
+    </dl>
+
+    <a class="btn secondary" asp-page="/Index">Подать ещё одну заявку</a>
+</section>

@@ -1,0 +1,68 @@
+@page
+@model IndexModel
+@{ ViewData["Title"] = "Заявка"; }
+
+<section class="card">
+    <h1>Заявка на обучение</h1>
+    <p class="lead">Заполните анкету — после отправки вы сразу увидите её на странице подтверждения.</p>
+
+    <form method="post" novalidate>
+        <div asp-validation-summary="ModelOnly" class="error"></div>
+
+        <div class="field">
+            <label asp-for="Form.FullName"></label>
+            <input asp-for="Form.FullName" autocomplete="name" required />
+            <span asp-validation-for="Form.FullName" class="error"></span>
+        </div>
+
+        <div class="row">
+            <div class="field">
+                <label asp-for="Form.Email"></label>
+                <input asp-for="Form.Email" type="email" autocomplete="email" required />
+                <span asp-validation-for="Form.Email" class="error"></span>
+            </div>
+            <div class="field">
+                <label asp-for="Form.Phone"></label>
+                <input asp-for="Form.Phone" type="tel" autocomplete="tel" placeholder="+7 900 000-00-00" required />
+                <span asp-validation-for="Form.Phone" class="error"></span>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="field">
+                <label asp-for="Form.BirthDate"></label>
+                <input asp-for="Form.BirthDate" type="date" required />
+                <span asp-validation-for="Form.BirthDate" class="error"></span>
+            </div>
+            <div class="field">
+                <label asp-for="Form.City"></label>
+                <input asp-for="Form.City" autocomplete="address-level2" required />
+                <span asp-validation-for="Form.City" class="error"></span>
+            </div>
+        </div>
+
+        <div class="field">
+            <label asp-for="Form.Direction"></label>
+            <select asp-for="Form.Direction" asp-items="Model.Directions" required>
+                <option value="">Выберите направление</option>
+            </select>
+            <span asp-validation-for="Form.Direction" class="error"></span>
+        </div>
+
+        <div class="field">
+            <label asp-for="Form.About"></label>
+            <textarea asp-for="Form.About" rows="4" placeholder="Опыт, цели, чего ждёте от обучения"></textarea>
+            <span asp-validation-for="Form.About" class="error"></span>
+        </div>
+
+        <div class="field check">
+            <label>
+                <input asp-for="Form.Consent" type="checkbox" />
+                Согласен на обработку персональных данных
+            </label>
+            <span asp-validation-for="Form.Consent" class="error"></span>
+        </div>
+
+        <button type="submit" class="btn">Отправить заявку</button>
+    </form>
+</section>
